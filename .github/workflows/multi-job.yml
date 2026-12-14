@@ -21,6 +21,20 @@ jobs:
     steps:
       - name: Test
         run: echo "Running application tests..."
+  secrets-demo:
+    name: Configure Secrets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Use Application Secret
+        env:
+          APP_SECRET: ${{ secrets.APP_SECRET }}
+        run: |
+          if [ -n "$APP_SECRET" ]; then
+            echo "Application secret is configured."
+          else
+            echo "Application secret is missing."
+            exit 1
+          fi
 
   deploy:
     name: Deploy Application
